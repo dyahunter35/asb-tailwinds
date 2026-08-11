@@ -16,7 +16,16 @@
     {
         <div class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5">
             <div class="flex items-center gap-3 mb-3">
-                <span class="shrink-0 w-12 h-12 rounded-xl bg-merrikh-50 ring-1 ring-merrikh-200 grid place-items-center text-merrikh-700 font-black">@team.ShortName[0]</span>
+                <span class="shrink-0 w-12 h-12 rounded-xl bg-merrikh-50 ring-1 ring-merrikh-200 grid place-items-center text-merrikh-700 font-black">
+                    @if (!string.IsNullOrEmpty(team.Logo))
+                    {
+                        <img src="@team.Logo" alt="" class="w-12 h-12 rounded-xl object-contain"/>
+                    }
+                    else
+                    {
+                        <span class="text-lg">@team.ShortName[0]</span>
+                    }
+                </span>
                 <div class="min-w-0">
                     <p class="font-bold truncate">@team.Name</p>
                     <p class="text-xs text-zinc-400 truncate">@team.HomeStadium</p>

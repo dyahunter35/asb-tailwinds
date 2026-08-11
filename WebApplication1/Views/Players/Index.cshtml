@@ -27,8 +27,17 @@
                 @foreach (var player in squad)
                 {
                     <div class="bg-white rounded-2xl ring-1 ring-zinc-200 shadow-sm p-5 flex items-center gap-4 hover:ring-merrikh-300 transition-all">
-                        <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-tl from-merrikh-950 via-merrikh-800 to-merrikh-600 grid place-items-center text-white font-black text-lg">
-                            @player.Number
+                        <div class="shrink-0 w-14 h-14 rounded-xl overflow-hidden ring-1 ring-zinc-200">
+                            @if (!string.IsNullOrEmpty(player.Photo))
+                            {
+                                <img src="@player.Photo" alt="@player.Name" class="w-14 h-14 object-cover"/>
+                            }
+                            else
+                            {
+                                <div class="w-14 h-14 bg-gradient-to-tl from-merrikh-950 via-merrikh-800 to-merrikh-600 grid place-items-center text-white font-black text-lg">
+                                    @player.Number
+                                </div>
+                            }
                         </div>
                         <div class="min-w-0">
                             <p class="font-bold text-zinc-900 truncate">@player.Name</p>

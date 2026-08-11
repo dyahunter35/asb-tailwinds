@@ -27,7 +27,21 @@
         @foreach (var p in Model)
         {
             <tr class="border-t border-zinc-100">
-                <td class="px-4 py-3 font-semibold">@p.Name</td>
+                <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                        <span class="shrink-0 w-9 h-9 rounded-lg overflow-hidden ring-1 ring-zinc-200">
+                            @if (!string.IsNullOrEmpty(p.Photo))
+                            {
+                                <img src="@p.Photo" alt="" class="w-9 h-9 object-cover"/>
+                            }
+                            else
+                            {
+                                <span class="grid place-items-center w-9 h-9 bg-zinc-100 text-merrikh-700 text-xs font-black">@p.Number</span>
+                            }
+                        </span>
+                        <span class="font-semibold">@p.Name</span>
+                    </div>
+                </td>
                 <td class="px-3 py-3 text-center font-black text-merrikh-700">@(p.Number?.ToString() ?? "—")</td>
                 <td class="px-3 py-3 text-center text-zinc-600">@p.Position</td>
                 <td class="px-3 py-3 text-center text-zinc-600">@(p.Nationality ?? "—")</td>
