@@ -1,0 +1,36 @@
+@model NewsListViewModel
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="space-y-6">
+    <header>
+        <h1 class="text-2xl font-black flex items-center gap-2">
+            <span class="w-1.5 h-7 bg-merrikh-600 rounded-full inline-block"></span>
+            @Model.Title
+        </h1>
+        <p class="mt-1 text-zinc-500 text-sm">@Model.Subtitle</p>
+    </header>
+
+    @if (Model.Items.Items.Any())
+    {
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            @foreach (var item in Model.Items.Items)
+            {
+                <partial name="_NewsCard" model="item"/>
+            }
+        </div>
+
+        ViewData["PageAction"] = "ByCategory";
+        ViewData["PageController"] = "News";
+        ViewData["PageRouteData"] = new Dictionary<string, string> { ["slug"] = Model.Category!.Slug };
+        <partial name="_Pagination" model="Model.Items"/>
+    }
+    else
+    {
+        <div class="bg-white rounded-2xl ring-1 ring-zinc-200 p-10 text-center text-zinc-500">
+            لا توجد أخبار في هذا القسم حالياً.
+        </div>
+    }
+</section>

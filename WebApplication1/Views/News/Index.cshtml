@@ -1,0 +1,36 @@
+@model NewsListViewModel
+
+@{
+    ViewData["Title"] = "الأخبار";
+}
+
+<section class="space-y-6">
+    <header>
+        <h1 class="text-2xl font-black flex items-center gap-2">
+            <span class="w-1.5 h-7 bg-merrikh-600 rounded-full inline-block"></span>
+            أحدث الأخبار
+        </h1>
+        <p class="mt-1 text-zinc-500 text-sm">آخر أخبار القلعة الحمراء</p>
+    </header>
+
+    @if (Model.Items.Items.Any())
+    {
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            @foreach (var item in Model.Items.Items)
+            {
+                <partial name="_NewsCard" model="item"/>
+            }
+        </div>
+
+        ViewData["PageAction"] = "Index";
+        ViewData["PageController"] = "News";
+        ViewData["PageRouteData"] = new Dictionary<string, string>();
+        <partial name="_Pagination" model="Model.Items"/>
+    }
+    else
+    {
+        <div class="bg-white rounded-2xl ring-1 ring-zinc-200 p-10 text-center text-zinc-500">
+            لا توجد أخبار منشورة بعد.
+        </div>
+    }
+</section>

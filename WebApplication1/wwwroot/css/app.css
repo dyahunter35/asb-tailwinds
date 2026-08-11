@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+@theme {
+    --font-sans: "Cairo", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    /* هوية القلعة الحمراء — الأحمر المريخي */
+    --color-merrikh-50: #fef2f2;
+    --color-merrikh-100: #fde4e5;
+    --color-merrikh-200: #fbcdcf;
+    --color-merrikh-300: #f7a5a9;
+    --color-merrikh-400: #f07277;
+    --color-merrikh-500: #e53e47;
+    --color-merrikh-600: #d41e2b;
+    --color-merrikh-700: #b01523;
+    --color-merrikh-800: #931520;
+    --color-merrikh-900: #7b1620;
+    --color-merrikh-950: #43070d;
+
+    --animate-marquee: marquee 40s linear infinite;
+
+    @keyframes marquee {
+        0% {
+            transform: translateX(100%);
+        }
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+}

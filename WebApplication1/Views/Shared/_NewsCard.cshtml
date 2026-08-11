@@ -1,0 +1,33 @@
+@model Article
+@{
+    string Cover(Article a) => a.CoverImage ?? "";
+    var cover = Cover(Model);
+}
+<a href="@Url.Action("Details", "News", new { slug = Model.Slug })"
+   class="group block bg-white rounded-xl shadow-sm overflow-hidden ring-1 ring-zinc-200 hover:ring-merrikh-300 transition-all">
+    @if (!string.IsNullOrEmpty(cover))
+    {
+        <div class="h-44 overflow-hidden">
+            <img src="@cover" alt="@Model.Title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+        </div>
+    }
+    else
+    {
+        <div class="h-44 bg-gradient-to-tl from-merrikh-950 via-merrikh-800 to-merrikh-600 grid place-items-center">
+            <span class="text-3xl font-black text-white/80">المريخ</span>
+        </div>
+    }
+    <div class="p-4">
+        <div class="flex items-center gap-2 mb-2">
+            @if (Model.Category != null)
+            {
+                <span class="text-xs font-bold text-merrikh-700">@Model.Category.Name</span>
+            }
+            <span class="text-xs text-zinc-400">@Model.PublishDate.ToLocalTime().ToString("dd/MM/yyyy")</span>
+        </div>
+        <h3 class="font-bold text-zinc-900 leading-snug group-hover:text-merrikh-700 transition-colors line-clamp-2">
+            @Model.Title
+        </h3>
+        <p class="mt-1 text-sm text-zinc-500 line-clamp-2">@Model.Summary</p>
+    </div>
+</a>

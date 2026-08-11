@@ -2,26 +2,26 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
-<div class="flex items-center space-x-4">
+<div class="flex items-center gap-3">
     @if (SignInManager.IsSignedIn(User))
     {
-        <a class="text-sm font-medium text-zinc-700 hover:text-indigo-600 transition-colors" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
-            Hello @User.Identity?.Name!
+        <a class="text-sm font-semibold text-zinc-200 hover:text-white transition-colors" asp-area="Identity" asp-page="/Account/Manage/Index" title="إدارة الحساب">
+            @User.Identity?.Name
         </a>
-        
+
         <form class="inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button type="submit" class="text-sm font-medium text-zinc-500 hover:text-red-600 transition-colors bg-transparent border-0 cursor-pointer">
-                Logout
+            <button type="submit" class="text-sm font-semibold text-zinc-300 hover:text-merrikh-400 transition-colors bg-transparent border-0 cursor-pointer">
+                تسجيل الخروج
             </button>
         </form>
     }
     else
     {
-        <a class="text-sm font-medium text-zinc-600 hover:text-indigo-600 transition-colors" asp-area="Identity" asp-page="/Account/Register">
-            Register
+        <a class="text-sm font-semibold text-zinc-200 hover:text-white transition-colors" asp-area="Identity" asp-page="/Account/Register">
+            حساب جديد
         </a>
-        <a class="text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-lg shadow-xs transition-all" asp-area="Identity" asp-page="/Account/Login">
-            Login
+        <a class="text-sm font-bold text-merrikh-950 bg-merrikh-500 hover:bg-merrikh-400 px-4 py-2 rounded-lg shadow-xs transition-all" asp-area="Identity" asp-page="/Account/Login">
+            تسجيل الدخول
         </a>
     }
 </div>

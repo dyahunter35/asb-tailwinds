@@ -1,0 +1,46 @@
+@model dynamic
+@{
+    var action = (string?)ViewData["PageAction"] ?? "Index";
+    var controller = (string?)ViewData["PageController"] ?? "News";
+    var routeData = (Dictionary<string, string>?)ViewData["PageRouteData"] ?? new();
+    var totalPages = (int)Model.TotalPages;
+    if (totalPages <= 1)
+    {
+        return;
+    }
+
+    var page = (int)Model.Page;
+    var start = Math.Max(1, page - 2);
+    var end = Math.Min(totalPages, page + 2);
+}
+<nav class="flex justify-center mt-8">
+    <ul class="flex items-center gap-1">
+        @if (page > 1)
+        {
+            <li>
+                <a asp-controller="@controller" asp-action="@action" asp-all-route-data="@routeData" asp-route-page="@(page - 1)"
+                   class="grid place-items-center w-10 h-10 rounded-lg bg-white text-zinc-700 ring-1 ring-zinc-200 text-sm font-bold hover:bg-merrikh-50 hover:text-merrikh-700 transition-colors">
+                    السابق
+                </a>
+            </li>
+        }
+        @for (var p = start; p <= end; p++)
+        {
+            <li>
+                <a asp-controller="@controller" asp-action="@action" asp-all-route-data="@routeData" asp-route-page="@p"
+                   class="@(p == page ? "bg-merrikh-600 text-white" : "bg-white text-zinc-700 hover:bg-merrikh-50 hover:text-merrikh-700") grid place-items-center w-10 h-10 rounded-lg text-sm font-bold ring-1 ring-zinc-200 transition-colors">
+                    @p
+                </a>
+            </li>
+        }
+        @if (page < totalPages)
+        {
+            <li>
+                <a asp-controller="@controller" asp-action="@action" asp-all-route-data="@routeData" asp-route-page="@(page + 1)"
+                   class="grid place-items-center w-10 h-10 rounded-lg bg-white text-zinc-700 ring-1 ring-zinc-200 text-sm font-bold hover:bg-merrikh-50 hover:text-merrikh-700 transition-colors">
+                    التالي
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
