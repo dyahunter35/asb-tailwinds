@@ -110,6 +110,59 @@
 
     <!-- الشريط الجانبي -->
     <aside class="space-y-6">
+
+        @if (Model.NextMatch is { } match)
+        {
+            <div class="bg-merrikh-950 text-white rounded-2xl shadow-sm p-5">
+                <h2 class="text-lg font-black flex items-center gap-2 mb-4">
+                    <span class="w-1.5 h-6 bg-merrikh-500 rounded-full inline-block"></span>
+                    المباراة القادمة
+                </h2>
+                <p class="text-xs text-merrikh-300 mb-3">@match.Competition</p>
+                <div class="flex items-center justify-between">
+                    <div class="flex-1 text-center">
+                        <p class="font-black">@(match.HomeTeam?.ShortName ?? "؟")</p>
+                        <p class="text-2xl font-black text-merrikh-500 mt-1">VS</p>
+                    </div>
+                    <div class="flex-1 text-center">
+                        <p class="font-black">@(match.AwayTeam?.ShortName ?? "؟")</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-center text-sm text-merrikh-200">
+                    @match.MatchDate.ToLocalTime().ToString("dddd d MMMM")
+                </p>
+                <p class="text-center text-xs text-zinc-400 mt-1">
+                    @match.MatchDate.ToLocalTime().ToString("hh:mm tt")
+                </p>
+            </div>
+        }
+
+        @if (Model.TopStandings.Any())
+        {
+            <div class="bg-white rounded-2xl shadow-sm ring-1 ring-zinc-200 p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-black flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-merrikh-600 rounded-full inline-block"></span>
+                        ترتيب الدوري
+                    </h2>
+                    <a asp-controller="Standings" asp-action="Index"
+                       class="text-xs font-bold text-merrikh-700 hover:underline">الترتيب الكامل</a>
+                </div>
+                <ol class="space-y-3">
+                    @for (var i = 0; i < Model.TopStandings.Count; i++)
+                    {
+                        var s = Model.TopStandings[i];
+                        var isMerrikh = s.Team?.IsAlMerrikh ?? false;
+                        <li class="flex items-center gap-3 @(isMerrikh ? "bg-merrikh-50 -mx-3 px-3 py-2 rounded-xl" : "")">
+                            <span class="shrink-0 w-7 h-7 grid place-items-center rounded-lg bg-merrikh-950 text-merrikh-400 font-black text-xs">@(i + 1)</span>
+                            <span class="flex-1 text-sm font-semibold @(isMerrikh ? "text-merrikh-700" : "text-zinc-700")">@s.Team?.Name</span>
+                            <span class="font-black text-sm text-zinc-900">@s.Points</span>
+                        </li>
+                    }
+                </ol>
+            </div>
+        }
+
         <div class="bg-white rounded-2xl shadow-sm ring-1 ring-zinc-200 p-5">
             <h2 class="text-lg font-black flex items-center gap-2 mb-4">
                 <span class="w-1.5 h-6 bg-merrikh-600 rounded-full inline-block"></span>

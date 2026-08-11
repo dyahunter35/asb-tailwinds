@@ -10,6 +10,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Article> Articles => Set<Article>();
     public DbSet<Comment> Comments => Set<Comment>();
+    public DbSet<Team> Teams => Set<Team>();
+    public DbSet<Match> Matches => Set<Match>();
+    public DbSet<Player> Players => Set<Player>();
+    public DbSet<Standing> Standings => Set<Standing>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -57,5 +61,40 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 new Category { Id = 5, Name = "المنتخبات", Slug = "national-teams", SortOrder = 5 },
                 new Category { Id = 6, Name = "تقارير وتحليلات", Slug = "analysis", SortOrder = 6 }
             );
+
+        builder.Entity<Team>(entity =>
+        {
+            entity.HasIndex(t => t.Slug).IsUnique();
+
+            entity.HasMany(t => t.HomeMatches)
+                .WithOne(m => m.HomeTeam)
+                .HasForeignKey(m => m.HomeTeamId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(t => t.AwayMatches)
+                .WithOne(m => m.AwayTeam)
+                .HasForeignKey(m => m.AwayTeamId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(t => t.Players)
+                .WithOne(p => p.Team)
+                .HasForeignKey(p => p.TeamId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Standing>(entity =>
+        {
+            entity.HasIndex(s => new { s.TeamId, s.Season }).IsUnique();
+
+            entity.HasOne(s => s.Team)
+                .WithMany(t => t.Standings)
+                .HasForeignKey(s => s.TeamId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Player>(entity =>
+        {
+            entity.HasIndex(p => new { p.TeamId, p.Number });
+        });
     }
 }

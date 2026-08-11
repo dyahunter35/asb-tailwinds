@@ -40,6 +40,21 @@ public class HomeController(ApplicationDbContext db) : Controller
             MostReadArticles = await published
                 .OrderByDescending(a => a.ViewCount)
                 .Take(5)
+                .ToListAsync(),
+
+            NextMatch = await db.Matches
+                .Include(m => m.HomeTeam)
+                .Include(m => m.AwayTeam)
+                .Where(m => m.Status != MatchStatus.Finished && m.MatchDate >= now)
+                .OrderBy(m => m.MatchDate)
+                .FirstOrDefaultAsync(),
+
+            TopStandings = await db.Standings
+                .Include(s => s.Team)
+                .Where(s => s.Season == "2025/2026")
+                .OrderByDescending(s => s.Points)
+                .ThenByDescending(s => s.GoalsFor - s.GoalsAgainst)
+                .Take(5)
                 .ToListAsync()
         };
 

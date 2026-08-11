@@ -1,0 +1,66 @@
+@model List<WebApplication1.Models.Standing>
+@{
+    ViewData["Title"] = "ترتيب الدوري";
+    var rank = 0;
+}
+
+<div class="space-y-6">
+    <header>
+        <h1 class="text-2xl font-black flex items-center gap-2">
+            <span class="w-1.5 h-7 bg-merrikh-600 rounded-full inline-block"></span>
+            ترتيب الدوري السوداني الممتاز
+        </h1>
+        <p class="mt-1 text-sm text-zinc-500">موسم @Model.FirstOrDefault()?.Season</p>
+    </header>
+
+    <div class="bg-white rounded-2xl ring-1 ring-zinc-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-sm min-w-160">
+            <thead>
+            <tr class="bg-zinc-50 text-zinc-500 text-xs">
+                <th class="px-4 py-3 text-start font-bold">#</th>
+                <th class="px-4 py-3 text-start font-bold">الفريق</th>
+                <th class="px-3 py-3 text-center font-bold">لعب</th>
+                <th class="px-3 py-3 text-center font-bold">فاز</th>
+                <th class="px-3 py-3 text-center font-bold">تعادل</th>
+                <th class="px-3 py-3 text-center font-bold">خسر</th>
+                <th class="px-3 py-3 text-center font-bold">له</th>
+                <th class="px-3 py-3 text-center font-bold">عليه</th>
+                <th class="px-4 py-3 text-center font-bold text-merrikh-700">النقاط</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var s in Model)
+            {
+                rank++;
+                var isMerrikh = s.Team?.IsAlMerrikh ?? false;
+                <tr class="@(isMerrikh ? "bg-merrikh-50" : "border-t border-zinc-100")">
+                    <td class="px-4 py-3">
+                        @if (rank <= 3)
+                        {
+                            <span class="grid place-items-center w-7 h-7 rounded-lg text-white font-black text-xs @(rank == 1 ? "bg-merrikh-600" : rank == 2 ? "bg-zinc-700" : "bg-amber-600")">@rank</span>
+                        }
+                        else
+                        {
+                            <span class="text-zinc-500 font-bold">@rank</span>
+                        }
+                    </td>
+                    <td class="px-4 py-3">
+                        <span class="font-bold @(isMerrikh ? "text-merrikh-700" : "text-zinc-800")">@s.Team?.Name</span>
+                        @if (isMerrikh)
+                        {
+                            <span class="ms-2 px-2 py-0.5 rounded-md bg-merrikh-600 text-white text-[10px] font-bold">القلعة الحمراء</span>
+                        }
+                    </td>
+                    <td class="px-3 py-3 text-center text-zinc-600">@s.Played</td>
+                    <td class="px-3 py-3 text-center text-emerald-600 font-semibold">@s.Won</td>
+                    <td class="px-3 py-3 text-center text-zinc-600">@s.Drawn</td>
+                    <td class="px-3 py-3 text-center text-red-600 font-semibold">@s.Lost</td>
+                    <td class="px-3 py-3 text-center text-zinc-600">@s.GoalsFor</td>
+                    <td class="px-3 py-3 text-center text-zinc-600">@s.GoalsAgainst</td>
+                    <td class="px-4 py-3 text-center font-black text-merrikh-700">@s.Points</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

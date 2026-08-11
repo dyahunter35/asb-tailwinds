@@ -1,0 +1,42 @@
+@model List<WebApplication1.Models.Player>
+@{
+    ViewData["Title"] = "لاعبو المريخ";
+    var positions = new[] { "حارس مرمى", "مدافع", "وسط", "مهاجم" };
+}
+
+<div class="space-y-8">
+    <header>
+        <h1 class="text-2xl font-black flex items-center gap-2">
+            <span class="w-1.5 h-7 bg-merrikh-600 rounded-full inline-block"></span>
+            لاعبو القلعة الحمراء
+        </h1>
+        <p class="mt-1 text-sm text-zinc-500">قائمة لاعبي فريق المريخ للموسم الحالي</p>
+    </header>
+
+    @foreach (var position in positions)
+    {
+        var squad = Model.Where(p => p.Position == position).ToList();
+        if (!squad.Any())
+        {
+            continue;
+        }
+
+        <section>
+            <h2 class="text-lg font-black text-merrikh-700 mb-3">@position</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                @foreach (var player in squad)
+                {
+                    <div class="bg-white rounded-2xl ring-1 ring-zinc-200 shadow-sm p-5 flex items-center gap-4 hover:ring-merrikh-300 transition-all">
+                        <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-tl from-merrikh-950 via-merrikh-800 to-merrikh-600 grid place-items-center text-white font-black text-lg">
+                            @player.Number
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-bold text-zinc-900 truncate">@player.Name</p>
+                            <p class="text-xs text-zinc-500 mt-0.5">@player.Nationality</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>
