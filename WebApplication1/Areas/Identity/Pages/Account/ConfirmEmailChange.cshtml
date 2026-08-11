@@ -1,0 +1,17 @@
+﻿@page
+@model ConfirmEmailChangeModel
+@{
+    ViewData["Title"] = "Confirm email change";
+}
+
+<div class="mx-auto max-w-md">
+    <div class="rounded-2xl border border-zinc-200 bg-white p-8 text-center shadow-sm">
+        <h1 class="text-2xl font-bold tracking-tight text-zinc-900">@ViewData["Title"]</h1>
+        <div class="mt-4">
+            <partial name="_StatusMessage" model="Model.StatusMessage" />
+        </div>
+        <a asp-area="Identity" asp-page="/Account/Manage/Email" class="mt-4 inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            Back to email settings
+        </a>
+    </div>
+</div>

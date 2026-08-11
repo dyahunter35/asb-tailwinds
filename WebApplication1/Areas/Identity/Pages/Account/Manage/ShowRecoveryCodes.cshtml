@@ -1,0 +1,23 @@
+﻿@page
+@model ShowRecoveryCodesModel
+@{
+    ViewData["Title"] = "Recovery codes";
+    ViewData["ActivePage"] = "TwoFactorAuthentication";
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3 class="text-lg font-semibold text-zinc-900">Recovery codes</h3>
+<p class="mt-1 text-sm text-zinc-500">Save these codes somewhere safe. Each code can only be used once.</p>
+
+<div class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm">
+    <p class="font-semibold text-amber-800">Put these codes in a safe place.</p>
+    <p class="mt-1 text-amber-700">If you lose your device and don't have the recovery codes you will lose access to your account.</p>
+</div>
+
+<div class="mt-8 grid max-w-md grid-cols-2 gap-3">
+    @for (var row = 0; row < Model.RecoveryCodes.Length; row += 2)
+    {
+        <div class="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-center font-mono text-sm font-semibold tracking-wider text-zinc-800">@Model.RecoveryCodes[row]</div>
+        <div class="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-center font-mono text-sm font-semibold tracking-wider text-zinc-800">@Model.RecoveryCodes[row + 1]</div>
+    }
+</div>

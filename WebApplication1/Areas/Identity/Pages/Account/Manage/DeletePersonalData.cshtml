@@ -1,0 +1,35 @@
+﻿@page
+@model DeletePersonalDataModel
+@{
+    ViewData["Title"] = "Delete Personal Data";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<h3 class="text-lg font-semibold text-zinc-900">Delete Personal Data</h3>
+
+<div class="mt-6 max-w-xl rounded-lg border border-red-200 bg-red-50 p-4 text-sm">
+    <p class="font-semibold text-red-800">Deleting this data will permanently remove your account, and this cannot be recovered.</p>
+</div>
+
+<div class="mt-6 max-w-xl">
+    <form id="delete-user" method="post" class="space-y-6">
+        <div asp-validation-summary="ModelOnly" class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert"></div>
+        @if (Model.RequirePassword)
+        {
+            <div>
+                <label asp-for="Input.Password" class="block text-sm font-medium text-zinc-700">Password</label>
+                <div class="mt-1">
+                    <input asp-for="Input.Password" class="block w-full appearance-none rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-xs placeholder-zinc-400 transition focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20" autocomplete="current-password" aria-required="true" placeholder="Please enter your password." />
+                </div>
+                <span asp-validation-for="Input.Password" class="mt-1 block text-xs font-medium text-red-600"></span>
+            </div>
+        }
+        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+            Delete data and close my account
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

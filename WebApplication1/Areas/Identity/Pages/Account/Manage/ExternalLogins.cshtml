@@ -1,0 +1,49 @@
+﻿@page
+@model ExternalLoginsModel
+@{
+    ViewData["Title"] = "Manage your external logins";
+    ViewData["ActivePage"] = ManageNavPages.ExternalLogins;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3 class="text-lg font-semibold text-zinc-900">Manage your external logins</h3>
+
+@if (Model.CurrentLogins?.Count > 0)
+{
+    <h4 class="mt-6 text-sm font-semibold text-zinc-900">Registered logins</h4>
+    <ul class="mt-3 divide-y divide-zinc-100 rounded-xl border border-zinc-200">
+        @foreach (var login in Model.CurrentLogins)
+        {
+            <li class="flex items-center justify-between gap-4 px-4 py-3">
+                <span id="@($"login-provider-{login.LoginProvider}")" class="text-sm font-medium text-zinc-800">@login.ProviderDisplayName</span>
+                @if (Model.ShowRemoveButton)
+                {
+                    <form id="@($"remove-login-{login.LoginProvider}")" asp-page-handler="RemoveLogin" method="post">
+                        <div class="flex items-center gap-2">
+                            <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
+                            <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
+                            <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2" title="Remove this @login.ProviderDisplayName login from your account">
+                                Remove
+                            </button>
+                        </div>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
+}
+
+@if (Model.OtherLogins?.Count > 0)
+{
+    <h4 class="mt-8 text-sm font-semibold text-zinc-900">Add another service to log in.</h4>
+    <form id="link-login-form" asp-page-handler="LinkLogin" method="post" class="mt-3">
+        <div id="socialLoginList" class="flex flex-wrap gap-2">
+            @foreach (var provider in Model.OtherLogins)
+            {
+                <button id="@($"link-login-button-{provider.Name}")" type="submit" class="inline-flex items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-sm transition hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">
+                    @provider.DisplayName
+                </button>
+            }
+        </div>
+    </form>
+}

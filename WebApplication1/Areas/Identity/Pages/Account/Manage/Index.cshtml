@@ -1,0 +1,39 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Profile";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<h3 class="text-lg font-semibold text-zinc-900">Profile</h3>
+<p class="mt-1 text-sm text-zinc-500">Update your account details.</p>
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<div class="mt-8 max-w-xl">
+    <form id="profile-form" method="post" class="space-y-6">
+        <div asp-validation-summary="ModelOnly" class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert"></div>
+
+        <div>
+            <label asp-for="Username" class="block text-sm font-medium text-zinc-700">Username</label>
+            <div class="mt-1">
+                <input asp-for="Username" class="block w-full cursor-not-allowed rounded-lg border border-zinc-300 bg-zinc-100 px-3 py-2 text-sm text-zinc-500 shadow-xs" disabled />
+            </div>
+        </div>
+
+        <div>
+            <label asp-for="Input.PhoneNumber" class="block text-sm font-medium text-zinc-700">Phone number</label>
+            <div class="mt-1">
+                <input asp-for="Input.PhoneNumber" class="block w-full appearance-none rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-xs placeholder-zinc-400 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" placeholder="+1 (555) 000-0000" />
+            </div>
+            <span asp-validation-for="Input.PhoneNumber" class="mt-1 block text-xs font-medium text-red-600"></span>
+        </div>
+
+        <button id="update-profile-button" type="submit" class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            Save
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

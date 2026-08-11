@@ -1,0 +1,45 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="max-w-3xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="bg-white border border-red-200 rounded-2xl shadow-sm p-8">
+        <!-- Error Heading -->
+        <div class="flex items-center space-x-3 space-x-reverse mb-6">
+            <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-red-50 text-red-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-red-600">Error.</h1>
+                <h2 class="text-sm font-medium text-zinc-600">An error occurred while processing your request.</h2>
+            </div>
+        </div>
+
+        @if (Model.ShowRequestId)
+        {
+            <div class="mb-6 p-4 bg-zinc-50 rounded-xl border border-zinc-200">
+                <p class="text-sm text-zinc-700">
+                    <strong class="font-semibold text-zinc-900">Request ID:</strong> 
+                    <code class="px-2 py-1 bg-zinc-200 text-zinc-800 rounded text-xs font-mono">@Model.RequestId</code>
+                </p>
+            </div>
+        }
+
+        <!-- Development Mode Info -->
+        <div class="border-t border-zinc-100 pt-6">
+            <h3 class="text-lg font-semibold text-zinc-900 mb-2">Development Mode</h3>
+            <p class="text-sm text-zinc-600 mb-3 leading-relaxed">
+                Swapping to <strong class="text-zinc-900 font-semibold">Development</strong> environment will display more detailed information about the error that occurred.
+            </p>
+            <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-sm leading-relaxed">
+                <strong class="font-semibold">The Development environment shouldn't be enabled for deployed applications.</strong>
+                It can result in displaying sensitive information from exceptions to end users.
+                For local debugging, enable the <strong class="font-semibold">Development</strong> environment by setting the <strong class="font-semibold">ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong class="font-semibold">Development</strong>
+                and restarting the app.
+            </div>
+        </div>
+    </div>
+</div>

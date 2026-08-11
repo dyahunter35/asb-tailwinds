@@ -1,0 +1,102 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+        <h2 class="mt-6 text-center text-3xl font-bold tracking-tight text-zinc-900">Log in to your account</h2>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="bg-white py-8 px-4 shadow-sm border border-zinc-200 sm:rounded-xl sm:px-10">
+            <section>
+                <form id="account" method="post" class="space-y-6">
+                    <div asp-validation-summary="ModelOnly" class="text-red-500 text-sm font-medium" role="alert"></div>
+                    
+                    <!-- Email Input -->
+                    <div>
+                        <label asp-for="Input.Email" class="block text-sm font-medium text-zinc-700">Email address</label>
+                        <div class="mt-1">
+                            <input asp-for="Input.Email" class="block w-full appearance-none rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-xs placeholder-zinc-400 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                        </div>
+                        <span asp-validation-for="Input.Email" class="text-red-500 text-xs mt-1 block"></span>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div>
+                        <label asp-for="Input.Password" class="block text-sm font-medium text-zinc-700">Password</label>
+                        <div class="mt-1">
+                            <input asp-for="Input.Password" class="block w-full appearance-none rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-xs placeholder-zinc-400 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" autocomplete="current-password" aria-required="true" placeholder="••••••••" />
+                        </div>
+                        <span asp-validation-for="Input.Password" class="text-red-500 text-xs mt-1 block"></span>
+                    </div>
+
+                    <!-- Remember Me Checkbox -->
+                    <div class="flex items-center">
+                        <input class="h-4 w-4 rounded border-zinc-300 text-indigo-600 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-0" asp-for="Input.RememberMe" />
+                        <label asp-for="Input.RememberMe" class="ml-2 block text-sm text-zinc-900">
+                            @Html.DisplayNameFor(m => m.Input.RememberMe)
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div>
+                        <button id="login-submit" type="submit" class="flex w-full justify-center rounded-lg border border-transparent bg-indigo-600 py-2.5 px-4 text-sm font-medium text-white shadow-xs hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all">
+                            Log in
+                        </button>
+                    </div>
+
+                    <!-- Extra Links -->
+                    <div class="space-y-2 text-sm text-center border-t border-zinc-100 pt-4">
+                        <p>
+                            <a id="forgot-password" class="text-indigo-600 hover:text-indigo-500 font-medium" asp-page="./ForgotPassword">Forgot your password?</a>
+                        </p>
+                        <p>
+                            <a class="text-zinc-600 hover:text-zinc-900" asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
+                        </p>
+                        <p>
+                            <a id="resend-confirmation" class="text-zinc-600 hover:text-zinc-900" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
+                        </p>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- External Logins Section -->
+        <div class="mt-8 bg-white py-6 px-4 shadow-sm border border-zinc-200 sm:rounded-xl sm:px-10">
+            <section>
+                <h3 class="text-sm font-semibold text-zinc-900 mb-4 text-center">Or log in with another service</h3>
+                @{
+                    if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                    {
+                        <div>
+                            <p class="text-xs text-zinc-500 text-center leading-relaxed">
+                                There are no external authentication services configured. See this <a class="text-indigo-600 hover:underline" href="https://go.microsoft.com/fwlink/?LinkID=532715">article about setting up this ASP.NET application to support logging in via external services</a>.
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="space-y-2">
+                            <div>
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-zinc-300 rounded-lg shadow-xs text-sm font-medium text-zinc-700 bg-white hover:bg-zinc-50 transition-colors" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">
+                                        @provider.DisplayName
+                                    </button>
+                                }
+                            </div>
+                        </form>
+                    }
+                }
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

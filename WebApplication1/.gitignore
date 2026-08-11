@@ -1,0 +1,36 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+*.nupkg
+
+# ASP.NET Core / Visual Studio
+appsettings.*.local.json
+/ScaffoldingReadMe.txt
+Properties/launchSettings.json
+
+# Rider / JetBrains
+.idea/
+*.iml
+
+# Node.js / npm
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Tailwind build output (regenerated via `npm run build`)
+wwwroot/css/output.css
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

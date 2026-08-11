@@ -1,0 +1,23 @@
+﻿@page
+@model DownloadPersonalDataModel
+@{
+    ViewData["Title"] = "Download Your Data";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<h3 class="text-lg font-semibold text-zinc-900">Download Your Data</h3>
+
+<div class="mt-6 max-w-xl">
+    <p class="text-sm leading-relaxed text-zinc-600">
+        Download a JSON file with all the personal data we hold about your account.
+    </p>
+    <form id="download-data" asp-page="DownloadPersonalData" method="post" class="mt-6">
+        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            Download
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

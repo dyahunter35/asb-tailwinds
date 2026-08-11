@@ -1,0 +1,9 @@
+﻿@if (Model != null && Model.ShowRequestId)
+{
+    <div class="mb-6 p-4 bg-zinc-50 rounded-xl border border-zinc-200">
+        <p class="text-sm text-zinc-700">
+            <strong class="font-semibold text-zinc-900">Request ID:</strong> 
+            <code class="px-2 py-1 bg-zinc-200 text-zinc-800 rounded text-xs font-mono">@Model.RequestId</code>
+        </p>
+    </div>
+}
