@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="~/css/output.css"/>
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true"/>
 </head>
 <body class="flex flex-col min-h-full bg-zinc-50 text-zinc-900 antialiased">
 
@@ -40,6 +40,13 @@
                     </div>
                 </form>
                 <div class="flex items-center">
+                    @if (User.IsInRole("Admin") || User.IsInRole("Editor"))
+                    {
+                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
+                           class="hidden sm:block text-sm font-bold text-merrikh-400 hover:text-merrikh-300 transition-colors ms-3 me-3">
+                            لوحة التحكم
+                        </a>
+                    }
                     <partial name="_LoginPartial"/>
                 </div>
             </div>

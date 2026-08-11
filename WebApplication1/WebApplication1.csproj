@@ -18,6 +18,14 @@
         <PackageReference Include="Microting.EntityFrameworkCore.MySql" Version="10.0.10" />
     </ItemGroup>
 
+<!--    <Target Name="Tailwind" BeforeTargets="Build;PrepareForPulish">
+        <Exec Command="npm install"/>
+        <Exec Command="npx @tailwindcss/cli -i ./wwwroot/css/app.css -o ./wwwroot/css/output.css &#45;&#45;minify"/>
+        <ItemGroup>
+            <Content Include="wwwroot/css/output.css" CopyToPublishDirectory="Always" />
+        </ItemGroup>
+    </Target>
+    -->
 <!--    <ItemGroup>-->
 <!--      <Content Include="wwwroot\css\app.css" />-->
 <!--    </ItemGroup>-->

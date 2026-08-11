@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - لوحة التحكم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="~/css/output.css"/>
+</head>
+<body class="flex flex-col min-h-full bg-zinc-100 text-zinc-900 antialiased">
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="shrink-0 w-64 bg-merrikh-950 text-zinc-300 flex flex-col">
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
+           class="flex items-center gap-3 px-5 h-16 border-b border-white/10">
+            <span class="grid place-items-center w-9 h-9 bg-merrikh-600 rounded-xl text-lg font-black text-white">ال</span>
+            <span class="leading-tight">
+                <span class="block text-base font-black text-white">RedCastle</span>
+                <span class="block text-xs">لوحة التحكم</span>
+            </span>
+        </a>
+
+        <nav class="flex-1 py-4 px-3 space-y-1 text-sm font-semibold">
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">نظرة عامة</a>
+            <a asp-area="Admin" asp-controller="Articles" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">الأخبار</a>
+            <a asp-area="Admin" asp-controller="Categories" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">الأقسام</a>
+            <a asp-area="Admin" asp-controller="Comments" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">التعليقات</a>
+            <a asp-area="Admin" asp-controller="Matches" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">المباريات</a>
+            <a asp-area="Admin" asp-controller="Standings" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">الترتيب</a>
+            <a asp-area="Admin" asp-controller="Teams" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">الفرق</a>
+            <a asp-area="Admin" asp-controller="Players" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">اللاعبون</a>
+        </nav>
+
+        <div class="px-3 py-4 border-t border-white/10 space-y-1">
+            <a asp-area="" asp-controller="Home" asp-action="Index"
+               class="block px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors">العودة للموقع</a>
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="w-full text-start px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer">تسجيل الخروج</button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <header class="bg-white border-b border-zinc-200 h-16 flex items-center justify-between px-6">
+            <h1 class="font-black text-lg">@ViewData["Title"]</h1>
+            <div class="text-sm text-zinc-500">@User.Identity?.Name</div>
+        </header>
+
+        <main class="flex-1 p-6">
+            @if (TempData["Success"] is { } msg)
+            {
+                <div class="mb-4 p-4 rounded-xl bg-emerald-50 ring-1 ring-emerald-200 text-emerald-700 text-sm font-medium">@msg</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

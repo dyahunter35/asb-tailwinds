@@ -1,0 +1,49 @@
+@model List<Player>
+@{
+    ViewData["Title"] = "اللاعبون";
+}
+
+<div class="flex items-center justify-between mb-5">
+    <p class="text-sm text-zinc-500">@Model.Count لاعب</p>
+    <a asp-area="Admin" asp-controller="Players" asp-action="Create"
+       class="px-4 py-2 rounded-lg bg-merrikh-600 hover:bg-merrikh-500 text-white text-sm font-bold transition-colors">
+        + لاعب جديد
+    </a>
+</div>
+
+<div class="bg-white rounded-2xl ring-1 ring-zinc-200 shadow-sm overflow-x-auto">
+    <table class="w-full text-sm min-w-160">
+        <thead>
+        <tr class="bg-zinc-50 text-zinc-500 text-xs">
+            <th class="px-4 py-3 text-start font-bold">اللاعب</th>
+            <th class="px-3 py-3 text-center font-bold">الرقم</th>
+            <th class="px-3 py-3 text-center font-bold">المركز</th>
+            <th class="px-3 py-3 text-center font-bold">الجنسية</th>
+            <th class="px-3 py-3 text-center font-bold">الفريق</th>
+            <th class="px-4 py-3 text-center font-bold">إجراءات</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr class="border-t border-zinc-100">
+                <td class="px-4 py-3 font-semibold">@p.Name</td>
+                <td class="px-3 py-3 text-center font-black text-merrikh-700">@(p.Number?.ToString() ?? "—")</td>
+                <td class="px-3 py-3 text-center text-zinc-600">@p.Position</td>
+                <td class="px-3 py-3 text-center text-zinc-600">@(p.Nationality ?? "—")</td>
+                <td class="px-3 py-3 text-center text-zinc-600">@p.Team?.Name</td>
+                <td class="px-4 py-3">
+                    <div class="flex items-center justify-center gap-2">
+                        <a asp-area="Admin" asp-controller="Players" asp-action="Edit" asp-route-id="@p.Id"
+                           class="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-xs font-bold transition-colors">تعديل</a>
+                        <form asp-area="Admin" asp-controller="Players" asp-action="Delete" asp-route-id="@p.Id" method="post"
+                              onsubmit="return confirm('حذف اللاعب؟');">
+                            <button type="submit" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer transition-colors">حذف</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

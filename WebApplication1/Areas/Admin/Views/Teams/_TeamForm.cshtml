@@ -1,0 +1,58 @@
+@model AdminTeamFormViewModel
+@{
+    var action = (string?)ViewData["FormAction"] ?? "Create";
+}
+
+<form asp-area="Admin" asp-controller="Teams" asp-action="@action" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id"/>
+    <input type="hidden" asp-for="Logo"/>
+
+    <div asp-validation-summary="ModelOnly" class="mb-4 p-4 rounded-xl bg-red-50 ring-1 ring-red-200 text-red-700 text-sm"></div>
+
+    <div class="max-w-2xl bg-white rounded-2xl ring-1 ring-zinc-200 p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label asp-for="Name" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Name" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+                <span asp-validation-for="Name" class="text-red-600 text-xs"></span>
+            </div>
+            <div>
+                <label asp-for="ShortName" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="ShortName" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+                <span asp-validation-for="ShortName" class="text-red-600 text-xs"></span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label asp-for="Slug" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Slug" placeholder="يُترك فارغاً ليُولّد تلقائياً" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+            <div>
+                <label asp-for="HomeStadium" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="HomeStadium" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <label asp-for="LogoFile" class="block text-sm font-bold"></label>
+            <input asp-for="LogoFile" type="file" accept="image/*"
+                   class="block w-full text-sm text-zinc-500 file:me-3 file:px-4 file:py-2 file:rounded-lg file:border-0 file:bg-merrikh-50 file:text-merrikh-700 file:font-bold file:cursor-pointer"/>
+            @if (!string.IsNullOrEmpty(Model.Logo))
+            {
+                <img src="@Model.Logo" alt="" class="w-24 h-24 object-contain rounded-xl ring-1 ring-zinc-200"/>
+            }
+        </div>
+
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <span class="text-sm font-bold">فريق المريخ</span>
+            <input asp-for="IsAlMerrikh" type="checkbox" class="w-5 h-5 accent-merrikh-600"/>
+        </label>
+
+        <div class="flex gap-3 pt-2">
+            <button type="submit" class="px-5 py-3 rounded-xl bg-merrikh-600 hover:bg-merrikh-500 text-white text-sm font-black transition-colors">حفظ</button>
+            <a asp-area="Admin" asp-controller="Teams" asp-action="Index"
+               class="px-5 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-sm font-bold transition-colors">إلغاء</a>
+        </div>
+    </div>
+</form>

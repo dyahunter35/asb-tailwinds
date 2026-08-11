@@ -1,0 +1,53 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "الأقسام";
+}
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+
+    <!-- إضافة قسم -->
+    <div class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5">
+        <h2 class="font-black mb-4">إضافة قسم جديد</h2>
+        <form asp-area="Admin" asp-controller="Categories" asp-action="Create" method="post">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold mb-1.5">اسم القسم</label>
+                    <input name="Name" required class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1.5">الترتيب</label>
+                    <input name="SortOrder" type="number" value="0" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+                </div>
+                <button type="submit" class="w-full px-5 py-3 rounded-xl bg-merrikh-600 hover:bg-merrikh-500 text-white text-sm font-black transition-colors">
+                    إضافة
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- قائمة الأقسام -->
+    <div class="lg:col-span-2 bg-white rounded-2xl ring-1 ring-zinc-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-zinc-100">
+            <h2 class="font-black">الأقسام الحالية</h2>
+        </div>
+        <ul class="divide-y divide-zinc-100">
+            @foreach (var c in Model)
+            {
+                <li class="px-5 py-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <form asp-area="Admin" asp-controller="Categories" asp-action="Edit" asp-route-id="@c.Id" method="post"
+                              class="flex flex-wrap items-center gap-3 flex-1">
+                            <input name="Name" value="@c.Name" required class="flex-1 min-w-40 rounded-xl ring-1 ring-zinc-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+                            <input name="SortOrder" type="number" value="@c.SortOrder" class="w-20 rounded-xl ring-1 ring-zinc-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+                            <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-xs font-bold transition-colors cursor-pointer">حفظ</button>
+                        </form>
+                        <form asp-area="Admin" asp-controller="Categories" asp-action="Delete" asp-route-id="@c.Id" method="post"
+                              onsubmit="return confirm('حذف القسم؟ سيؤثر على أخباره.');">
+                            <button type="submit" class="px-4 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer transition-colors">حذف</button>
+                        </form>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

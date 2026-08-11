@@ -1,0 +1,45 @@
+@model List<Team>
+@{
+    ViewData["Title"] = "الفرق";
+}
+
+<div class="flex items-center justify-between mb-5">
+    <p class="text-sm text-zinc-500">@Model.Count فريق</p>
+    <a asp-area="Admin" asp-controller="Teams" asp-action="Create"
+       class="px-4 py-2 rounded-lg bg-merrikh-600 hover:bg-merrikh-500 text-white text-sm font-bold transition-colors">
+        + فريق جديد
+    </a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @foreach (var team in Model)
+    {
+        <div class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="shrink-0 w-12 h-12 rounded-xl bg-merrikh-50 ring-1 ring-merrikh-200 grid place-items-center text-merrikh-700 font-black">@team.ShortName[0]</span>
+                <div class="min-w-0">
+                    <p class="font-bold truncate">@team.Name</p>
+                    <p class="text-xs text-zinc-400 truncate">@team.HomeStadium</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-between">
+                @if (team.IsAlMerrikh)
+                {
+                    <span class="px-2 py-0.5 rounded-md bg-merrikh-100 text-merrikh-700 text-[10px] font-bold">المريخ</span>
+                }
+                else
+                {
+                    <span></span>
+                }
+                <div class="flex items-center gap-2">
+                    <a asp-area="Admin" asp-controller="Teams" asp-action="Edit" asp-route-id="@team.Id"
+                       class="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-xs font-bold transition-colors">تعديل</a>
+                    <form asp-area="Admin" asp-controller="Teams" asp-action="Delete" asp-route-id="@team.Id" method="post"
+                          onsubmit="return confirm('حذف الفريق؟');">
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer transition-colors">حذف</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

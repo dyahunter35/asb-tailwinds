@@ -1,0 +1,62 @@
+@model List<Standing>
+@{
+    ViewData["Title"] = "الترتيب";
+    var seasons = (SelectList?)ViewData["Seasons"];
+}
+
+<div class="flex items-center justify-between mb-5 gap-4">
+    <form method="get" class="flex items-center gap-2">
+        <select name="season" onchange="this.form.submit()"
+                asp-items="seasons"
+                class="rounded-xl ring-1 ring-zinc-300 bg-white px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"></select>
+    </form>
+    <a asp-area="Admin" asp-controller="Standings" asp-action="Create"
+       class="px-4 py-2 rounded-lg bg-merrikh-600 hover:bg-merrikh-500 text-white text-sm font-bold transition-colors">
+        + صف جديد
+    </a>
+</div>
+
+<div class="bg-white rounded-2xl ring-1 ring-zinc-200 shadow-sm overflow-x-auto">
+    <table class="w-full text-sm min-w-150">
+        <thead>
+        <tr class="bg-zinc-50 text-zinc-500 text-xs">
+            <th class="px-4 py-3 text-start font-bold">الفريق</th>
+            <th class="px-3 py-3 text-center font-bold">لعب</th>
+            <th class="px-3 py-3 text-center font-bold">فاز</th>
+            <th class="px-3 py-3 text-center font-bold">تعادل</th>
+            <th class="px-3 py-3 text-center font-bold">خسر</th>
+            <th class="px-3 py-3 text-center font-bold">له</th>
+            <th class="px-3 py-3 text-center font-bold">عليه</th>
+            <th class="px-3 py-3 text-center font-bold">النقاط</th>
+            <th class="px-4 py-3 text-center font-bold">إجراءات</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr class="border-t border-zinc-100">
+                <td class="px-4 py-3">
+                    <span class="font-bold @(s.Team?.IsAlMerrikh == true ? "text-merrikh-700" : "")">@s.Team?.Name</span>
+                </td>
+                <td class="px-3 py-3 text-center">@s.Played</td>
+                <td class="px-3 py-3 text-center">@s.Won</td>
+                <td class="px-3 py-3 text-center">@s.Drawn</td>
+                <td class="px-3 py-3 text-center">@s.Lost</td>
+                <td class="px-3 py-3 text-center">@s.GoalsFor</td>
+                <td class="px-3 py-3 text-center">@s.GoalsAgainst</td>
+                <td class="px-3 py-3 text-center font-black">@s.Points</td>
+                <td class="px-4 py-3">
+                    <div class="flex items-center justify-center gap-2">
+                        <a asp-area="Admin" asp-controller="Standings" asp-action="Edit" asp-route-id="@s.Id"
+                           class="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-xs font-bold transition-colors">تعديل</a>
+                        <form asp-area="Admin" asp-controller="Standings" asp-action="Delete" asp-route-id="@s.Id" method="post"
+                              onsubmit="return confirm('حذف هذا الصف؟');">
+                            <button type="submit" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer transition-colors">حذف</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

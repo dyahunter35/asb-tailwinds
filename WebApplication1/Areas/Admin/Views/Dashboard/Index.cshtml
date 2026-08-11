@@ -1,0 +1,79 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "نظرة عامة";
+}
+
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+    <a asp-area="Admin" asp-controller="Articles" asp-action="Index"
+       class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5 hover:ring-merrikh-300 transition-all">
+        <p class="text-3xl font-black text-merrikh-700">@Model.ArticleCount</p>
+        <p class="text-sm text-zinc-500 mt-1">الخبر</p>
+    </a>
+    <a asp-area="Admin" asp-controller="Comments" asp-action="Index"
+       class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5 hover:ring-merrikh-300 transition-all">
+        <p class="text-3xl font-black text-merrikh-700">@Model.PendingComments</p>
+        <p class="text-sm text-zinc-500 mt-1">تعليق بانتظار الموافقة</p>
+    </a>
+    <a asp-area="Admin" asp-controller="Matches" asp-action="Index"
+       class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5 hover:ring-merrikh-300 transition-all">
+        <p class="text-3xl font-black text-merrikh-700">@Model.MatchCount</p>
+        <p class="text-sm text-zinc-500 mt-1">مباراة</p>
+    </a>
+    <a asp-area="Admin" asp-controller="Teams" asp-action="Index"
+       class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5 hover:ring-merrikh-300 transition-all">
+        <p class="text-3xl font-black text-merrikh-700">@Model.TeamCount</p>
+        <p class="text-sm text-zinc-500 mt-1">فريق</p>
+    </a>
+    <a asp-area="Admin" asp-controller="Players" asp-action="Index"
+       class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5 hover:ring-merrikh-300 transition-all">
+        <p class="text-3xl font-black text-merrikh-700">@Model.PlayerCount</p>
+        <p class="text-sm text-zinc-500 mt-1">لاعب</p>
+    </a>
+    <a asp-area="Admin" asp-controller="Categories" asp-action="Index"
+       class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5 hover:ring-merrikh-300 transition-all">
+        <p class="text-3xl font-black text-merrikh-700">@Model.CategoryCount</p>
+        <p class="text-sm text-zinc-500 mt-1">قسم</p>
+    </a>
+</div>
+
+@if (Model.NextMatch is { } match)
+{
+    <div class="mt-6 bg-merrikh-950 text-white rounded-2xl p-5">
+        <p class="text-xs text-merrikh-300 mb-2">المباراة القادمة — @match.Competition</p>
+        <div class="flex items-center justify-between">
+            <p class="font-black">@match.HomeTeam?.Name</p>
+            <span class="px-4 py-1 rounded-lg bg-merrikh-600 font-black">VS</span>
+            <p class="font-black">@match.AwayTeam?.Name</p>
+        </div>
+        <p class="mt-2 text-sm text-merrikh-200">@match.MatchDate.ToLocalTime().ToString("dddd d MMMM yyyy hh:mm tt")</p>
+    </div>
+}
+
+<div class="mt-6 bg-white rounded-2xl ring-1 ring-zinc-200 shadow-sm overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-100">
+        <h2 class="font-black">أحدث الأخبار</h2>
+        <a asp-area="Admin" asp-controller="Articles" asp-action="Create"
+           class="text-sm font-bold text-merrikh-700 hover:underline">+ خبر جديد</a>
+    </div>
+    <ul class="divide-y divide-zinc-100">
+        @foreach (var article in Model.RecentArticles)
+        {
+            <li class="px-5 py-3 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                    <p class="font-semibold truncate">@article.Title</p>
+                    <p class="text-xs text-zinc-500 mt-0.5">@article.Category?.Name · @article.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    @if (!article.IsPublished)
+                    {
+                        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 text-[10px] font-bold">مسودة</span>
+                    }
+                    @if (article.IsFeatured)
+                    {
+                        <span class="px-2 py-0.5 rounded-md bg-merrikh-100 text-merrikh-700 text-[10px] font-bold">مميز</span>
+                    }
+                </div>
+            </li>
+        }
+    </ul>
+</div>

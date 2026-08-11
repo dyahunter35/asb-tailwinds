@@ -4,8 +4,11 @@ namespace WebApplication1.Models;
 
 public enum MatchStatus
 {
+    [Display(Name = "قادمة")]
     Scheduled = 0,
+    [Display(Name = "مباشر")]
     Live = 1,
+    [Display(Name = "انتهت")]
     Finished = 2
 }
 

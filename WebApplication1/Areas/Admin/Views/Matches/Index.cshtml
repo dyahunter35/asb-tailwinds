@@ -1,0 +1,67 @@
+@model List<Match>
+@{
+    ViewData["Title"] = "المباريات";
+    string Fmt(DateTime d) => d.ToLocalTime().ToString("dd/MM/yyyy HH:mm");
+}
+
+<div class="flex items-center justify-between mb-5">
+    <p class="text-sm text-zinc-500">@Model.Count مباراة</p>
+    <a asp-area="Admin" asp-controller="Matches" asp-action="Create"
+       class="px-4 py-2 rounded-lg bg-merrikh-600 hover:bg-merrikh-500 text-white text-sm font-bold transition-colors">
+        + مباراة جديدة
+    </a>
+</div>
+
+<div class="bg-white rounded-2xl ring-1 ring-zinc-200 shadow-sm overflow-x-auto">
+    <table class="w-full text-sm min-w-180">
+        <thead>
+        <tr class="bg-zinc-50 text-zinc-500 text-xs">
+            <th class="px-4 py-3 text-start font-bold">البطولة</th>
+            <th class="px-3 py-3 text-center font-bold">الفريقان</th>
+            <th class="px-3 py-3 text-center font-bold">النتيجة</th>
+            <th class="px-3 py-3 text-center font-bold">الحالة</th>
+            <th class="px-3 py-3 text-center font-bold">التاريخ</th>
+            <th class="px-4 py-3 text-center font-bold">إجراءات</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var m in Model)
+        {
+            <tr class="border-t border-zinc-100">
+                <td class="px-4 py-3 text-zinc-600">@m.Competition</td>
+                <td class="px-3 py-3 text-center">
+                    <span class="font-bold">@m.HomeTeam?.ShortName</span>
+                    <span class="text-zinc-400 mx-1">×</span>
+                    <span class="font-bold">@m.AwayTeam?.ShortName</span>
+                </td>
+                <td class="px-3 py-3 text-center font-black">
+                    @if (m.HomeGoals is null)
+                    {
+                        <span class="text-zinc-300">—</span>
+                    }
+                    else
+                    {
+                        @($"{m.HomeGoals} - {m.AwayGoals}")
+                    }
+                </td>
+                <td class="px-3 py-3 text-center">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold @(m.Status == MatchStatus.Finished ? "bg-zinc-100 text-zinc-600" : m.Status == MatchStatus.Live ? "bg-red-100 text-red-700" : "bg-sky-100 text-sky-800")">
+                        @(m.Status == MatchStatus.Finished ? "انتهت" : m.Status == MatchStatus.Live ? "مباشر" : "قادمة")
+                    </span>
+                </td>
+                <td class="px-3 py-3 text-center text-zinc-600">@Fmt(m.MatchDate)</td>
+                <td class="px-4 py-3">
+                    <div class="flex items-center justify-center gap-2">
+                        <a asp-area="Admin" asp-controller="Matches" asp-action="Edit" asp-route-id="@m.Id"
+                           class="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-xs font-bold transition-colors">تعديل</a>
+                        <form asp-area="Admin" asp-controller="Matches" asp-action="Delete" asp-route-id="@m.Id" method="post"
+                              onsubmit="return confirm('حذف المباراة؟');">
+                            <button type="submit" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer transition-colors">حذف</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

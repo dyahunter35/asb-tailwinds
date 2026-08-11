@@ -1,0 +1,87 @@
+@model AdminArticleFormViewModel
+@{
+    var action = (string?)ViewData["FormAction"] ?? "Create";
+}
+
+<form asp-area="Admin" asp-controller="Articles" asp-action="@action" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id"/>
+    <input type="hidden" asp-for="CoverImage"/>
+
+    <div asp-validation-summary="ModelOnly" class="mb-4 p-4 rounded-xl bg-red-50 ring-1 ring-red-200 text-red-700 text-sm"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div class="lg:col-span-2 bg-white rounded-2xl ring-1 ring-zinc-200 p-5 space-y-4">
+            <div>
+                <label asp-for="Title" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Title" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+                <span asp-validation-for="Title" class="text-red-600 text-xs"></span>
+            </div>
+
+            <div>
+                <label asp-for="Slug" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Slug" placeholder="يُترك فارغاً ليُولّد تلقائياً" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+
+            <div>
+                <label asp-for="Summary" class="block text-sm font-bold mb-1.5"></label>
+                <textarea asp-for="Summary" rows="3" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"></textarea>
+                <span asp-validation-for="Summary" class="text-red-600 text-xs"></span>
+            </div>
+
+            <div>
+                <label asp-for="Body" class="block text-sm font-bold mb-1.5"></label>
+                <textarea asp-for="Body" rows="16" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-merrikh-500" placeholder="نص الخبر بصيغة HTML"></textarea>
+                <span asp-validation-for="Body" class="text-red-600 text-xs"></span>
+            </div>
+        </div>
+
+        <div class="space-y-5">
+            <div class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5 space-y-4">
+                <div>
+                    <label asp-for="CategoryId" class="block text-sm font-bold mb-1.5"></label>
+                    <select asp-for="CategoryId" asp-items="Model.Categories" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500">
+                        <option value="">— اختر القسم —</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-red-600 text-xs"></span>
+                </div>
+
+                <div>
+                    <label asp-for="PublishDate" class="block text-sm font-bold mb-1.5"></label>
+                    <input asp-for="PublishDate" type="datetime-local" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+                </div>
+
+                <label class="flex items-center justify-between gap-3 cursor-pointer">
+                    <span class="text-sm font-bold">خبر مميز</span>
+                    <input asp-for="IsFeatured" type="checkbox" class="w-5 h-5 accent-merrikh-600"/>
+                </label>
+
+                <label class="flex items-center justify-between gap-3 cursor-pointer">
+                    <span class="text-sm font-bold">منشور</span>
+                    <input asp-for="IsPublished" type="checkbox" class="w-5 h-5 accent-merrikh-600"/>
+                </label>
+            </div>
+
+            <div class="bg-white rounded-2xl ring-1 ring-zinc-200 p-5 space-y-3">
+                <label asp-for="CoverImageFile" class="block text-sm font-bold"></label>
+                <input asp-for="CoverImageFile" type="file" accept="image/*"
+                       class="block w-full text-sm text-zinc-500 file:me-3 file:px-4 file:py-2 file:rounded-lg file:border-0 file:bg-merrikh-50 file:text-merrikh-700 file:font-bold file:cursor-pointer"/>
+                @if (!string.IsNullOrEmpty(Model.CoverImage))
+                {
+                    <img src="@Model.CoverImage" alt="" class="w-full h-40 object-cover rounded-xl ring-1 ring-zinc-200"/>
+                }
+            </div>
+
+            <div class="flex gap-3">
+                <button type="submit" class="flex-1 px-5 py-3 rounded-xl bg-merrikh-600 hover:bg-merrikh-500 text-white text-sm font-black transition-colors">
+                    حفظ
+                </button>
+                <a asp-area="Admin" asp-controller="Articles" asp-action="Index"
+                   class="px-5 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-sm font-bold transition-colors">إلغاء</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}

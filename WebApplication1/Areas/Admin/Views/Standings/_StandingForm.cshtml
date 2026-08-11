@@ -1,0 +1,66 @@
+@model AdminStandingFormViewModel
+@{
+    var action = (string?)ViewData["FormAction"] ?? "Create";
+}
+
+<form asp-area="Admin" asp-controller="Standings" asp-action="@action" method="post">
+    <input type="hidden" asp-for="Id"/>
+
+    <div asp-validation-summary="ModelOnly" class="mb-4 p-4 rounded-xl bg-red-50 ring-1 ring-red-200 text-red-700 text-sm"></div>
+
+    <div class="max-w-2xl bg-white rounded-2xl ring-1 ring-zinc-200 p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label asp-for="TeamId" class="block text-sm font-bold mb-1.5"></label>
+                <select asp-for="TeamId" asp-items="Model.Teams" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500">
+                    <option value="">— اختر الفريق —</option>
+                </select>
+                <span asp-validation-for="TeamId" class="text-red-600 text-xs"></span>
+            </div>
+            <div>
+                <label asp-for="Season" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Season" class="w-full rounded-xl ring-1 ring-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-3">
+            <div>
+                <label asp-for="Played" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Played" type="number" min="0" class="w-full rounded-xl ring-1 ring-zinc-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+            <div>
+                <label asp-for="Won" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Won" type="number" min="0" class="w-full rounded-xl ring-1 ring-zinc-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+            <div>
+                <label asp-for="Drawn" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Drawn" type="number" min="0" class="w-full rounded-xl ring-1 ring-zinc-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+            <div>
+                <label asp-for="Lost" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Lost" type="number" min="0" class="w-full rounded-xl ring-1 ring-zinc-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+            <div>
+                <label asp-for="GoalsFor" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="GoalsFor" type="number" min="0" class="w-full rounded-xl ring-1 ring-zinc-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+            <div>
+                <label asp-for="GoalsAgainst" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="GoalsAgainst" type="number" min="0" class="w-full rounded-xl ring-1 ring-zinc-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+            <div>
+                <label asp-for="Points" class="block text-sm font-bold mb-1.5"></label>
+                <input asp-for="Points" type="number" min="0" class="w-full rounded-xl ring-1 ring-zinc-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-merrikh-500"/>
+            </div>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+            <button type="submit" class="px-5 py-3 rounded-xl bg-merrikh-600 hover:bg-merrikh-500 text-white text-sm font-black transition-colors">حفظ</button>
+            <a asp-area="Admin" asp-controller="Standings" asp-action="Index"
+               class="px-5 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-sm font-bold transition-colors">إلغاء</a>
+        </div>
+    </div>
+</form>
